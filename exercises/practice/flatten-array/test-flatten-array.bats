@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# generated on 2026-06-28T19:49:26+00:00
+# generated on 2026-12-16T23:40:25+00:00
 load bats-extra
 load bats-jq
 
@@ -112,7 +112,7 @@ END_INPUT
     assert_objects_equal "$output" "$expected"
 }
 
-@test '6 level nesting' {
+@test '5 level nesting with multiple nested arrays' {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
 
     run jq -r -f flatten-array.jq << 'END_INPUT'
@@ -202,7 +202,7 @@ END_INPUT
     assert_objects_equal "$output" "$expected"
 }
 
-@test '6 level nested array with null values' {
+@test '4 level nested array with null values' {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
 
     run jq -r -f flatten-array.jq << 'END_INPUT'
