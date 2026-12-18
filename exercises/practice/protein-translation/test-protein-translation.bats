@@ -1,5 +1,5 @@
 #!/usr/bin/env bats
-# generated on 2026-06-28T06:15:09+00:00
+# generated on 2026-12-17T20:02:29+00:00
 load bats-extra
 load bats-jq
 
@@ -395,7 +395,7 @@ END_INPUT
     assert_equal "$output" "$expected"
 }
 
-@test "Unknown amino acids, not part of a codon, can't translate" {
+@test "Unknown nucleotides, not part of a codon, can't translate" {
     [[ $BATS_RUN_SKIPPED == "true" ]] || skip
 
     run jq -c -f protein-translation.jq << 'END_INPUT'
